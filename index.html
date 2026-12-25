@@ -110,40 +110,27 @@
       <h2 class="h2 reveal">Where things stand</h2>
       <p class="section-sub reveal">We'll update this as each step lands.</p>
     </div>
-    <ol class="timeline" aria-label="Project stages">
+    <div class="timeline-wrap" style="--cur:0">
+      <div class="tl-line" aria-hidden="true"><span class="tl-done"></span><span class="tl-flow"></span></div>
+      <ol class="timeline" aria-label="Project stages">
       <li class="node reveal" data-state="now" style="--d:0">
-        <span class="dot" aria-hidden="true"></span>
-        <div class="node-text">
-          <span class="node-state">In progress</span>
-          <h3>Survey public data</h3>
-          <p>Cataloguing candidate PCB datasets from Kaggle, Hugging Face, Roboflow, Zenodo and university archives. 109 found so far.</p>
-        </div>
+        <span class="node-mark"><svg class="ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20"/></svg><span class="core" aria-hidden="true"></span></span>
+        <div class="node-text"><span class="node-state">In progress</span><h3>Survey public data</h3><p>109 candidate datasets found so far.</p></div>
       </li>
       <li class="node reveal" data-state="next" style="--d:1">
-        <span class="dot" aria-hidden="true"></span>
-        <div class="node-text">
-          <span class="node-state">Next</span>
-          <h3>Check terms and collect</h3>
-          <p>Review each source's license, then download originals with checksums, class maps and citations.</p>
-        </div>
+        <span class="node-mark"><svg class="ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20"/></svg><span class="core" aria-hidden="true"></span></span>
+        <div class="node-text"><span class="node-state">Next</span><h3>Check terms and collect</h3><p>Clear licenses, then fetch originals.</p></div>
       </li>
       <li class="node reveal" data-state="later" style="--d:2">
-        <span class="dot" aria-hidden="true"></span>
-        <div class="node-text">
-          <span class="node-state">Later</span>
-          <h3>Unify the labels</h3>
-          <p>Map every source's classes onto the shared families without losing the original labels, masks or rotated boxes.</p>
-        </div>
+        <span class="node-mark"><svg class="ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20"/></svg><span class="core" aria-hidden="true"></span></span>
+        <div class="node-text"><span class="node-state">Later</span><h3>Unify the labels</h3><p>Map every source onto ten families.</p></div>
       </li>
       <li class="node reveal" data-state="later" style="--d:3">
-        <span class="dot" aria-hidden="true"></span>
-        <div class="node-text">
-          <span class="node-state">Later</span>
-          <h3>Train and evaluate</h3>
-          <p>Build both stages and test them on board designs the models have never seen.</p>
-        </div>
+        <span class="node-mark"><svg class="ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20"/></svg><span class="core" aria-hidden="true"></span></span>
+        <div class="node-text"><span class="node-state">Later</span><h3>Train and evaluate</h3><p>Test on boards the models haven't seen.</p></div>
       </li>
-    </ol>
+      </ol>
+    </div>
   </section>
 
   <section class="cta reveal">
