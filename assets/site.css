@@ -37,8 +37,7 @@
 }
 
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-html.lenis { scroll-behavior: auto; }
+html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0; background: var(--bg); color: var(--fg);
   font-family: "Geist", system-ui, -apple-system, sans-serif;
@@ -104,8 +103,6 @@ h1, h2, h3 { font-weight: 500; margin: 0; }
     radial-gradient(120% 90% at 0% 0%, var(--stage-a) 0%, transparent 60%),
     radial-gradient(110% 90% at 100% 100%, var(--stage-b) 0%, transparent 60%),
     var(--stage-c);
-  transform-origin: 50% 0%;
-  will-change: transform;
 }
 .board { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 30px 40px rgb(14 40 28 / .28)) drop-shadow(0 6px 10px rgb(14 40 28 / .18)); }
 .board .part { cursor: pointer; outline: none; }

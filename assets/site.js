@@ -4,16 +4,11 @@
   root.classList.add("js");
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* Smooth scrolling */
-  var lenis = null;
-  if (!reduce && window.Lenis) {
-    lenis = new window.Lenis({ duration: 1.15, easing: function (t) { return 1 - Math.pow(1 - t, 4); }, smoothWheel: true });
-    (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
-  }
+  /* In-page links: native smooth scroll, offset for the sticky nav */
   function scrollToEl(el) {
     if (!el) return;
-    if (lenis) lenis.scrollTo(el, { offset: -72 });
-    else el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    var y = el.getBoundingClientRect().top + window.scrollY - 72;
+    window.scrollTo({ top: Math.max(0, y), behavior: reduce ? "auto" : "smooth" });
   }
   document.querySelectorAll('a[href^="#"]').forEach(function (a) {
     a.addEventListener("click", function (e) {
@@ -21,30 +16,15 @@
       var el = id === "#top" ? document.body : document.querySelector(id);
       if (!el) return;
       e.preventDefault();
-      if (id === "#top") { lenis ? lenis.scrollTo(0) : window.scrollTo({ top: 0, behavior: "smooth" }); }
-      else scrollToEl(el);
+      scrollToEl(el);
     });
   });
 
   /* Nav border once scrolled */
   var nav = document.getElementById("nav");
-  function onScroll() {
-    var y = window.scrollY;
-    nav.classList.toggle("scrolled", y > 8);
-    stageScale();
-  }
-
-  /* Board card grows to full size as it scrolls into place */
   var stage = document.getElementById("stage");
-  function stageScale() {
-    if (reduce || !stage) return;
-    var r = stage.getBoundingClientRect(), vh = window.innerHeight;
-    var p = Math.min(1, Math.max(0, (vh - r.top) / (vh * .55)));
-    var s = .94 + .06 * p;
-    stage.style.transform = s >= .9995 ? "none" : "scale(" + s.toFixed(4) + ")";
-  }
+  function onScroll() { nav.classList.toggle("scrolled", window.scrollY > 8); }
   window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", stageScale);
 
   /* Family tiles */
   var grid = document.getElementById("fam-grid");
@@ -60,7 +40,7 @@
         '<span class="fam-count">' + n + (n === 1 ? " part" : " parts") + " on the board above</span></button>";
       li.querySelector("button").addEventListener("click", function () {
         scrollToEl(stage);
-        setTimeout(function () { window.PCBBoard.highlightFamily(f.key); }, lenis ? 650 : 50);
+        setTimeout(function () { window.PCBBoard.highlightFamily(f.key); }, reduce ? 0 : 500);
       });
       grid.appendChild(li);
     });
