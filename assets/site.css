@@ -104,17 +104,17 @@ h1, h2, h3 { font-weight: 500; margin: 0; }
     radial-gradient(110% 90% at 100% 100%, var(--stage-b) 0%, transparent 60%),
     var(--stage-c);
 }
-.board { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 30px 40px rgb(14 40 28 / .28)) drop-shadow(0 6px 10px rgb(14 40 28 / .18)); }
+.board { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 24px 34px rgb(14 40 28 / .26)) drop-shadow(0 4px 8px rgb(14 40 28 / .2)); }
 .board .part { cursor: pointer; outline: none; }
 .board .part .hit { fill: transparent; }
-.board .part .ring { fill: none; stroke-width: 2.5; opacity: 0; transition: opacity .25s var(--ease); }
-.board .art { transition: opacity .35s var(--ease); }
-.board.has-focus .part .art { opacity: .45; }
+.board .part .ring { fill: none; stroke-width: 2; opacity: 0; transition: opacity .2s var(--ease); }
+.board .art { transition: opacity .25s var(--ease); }
+.board.has-focus .part .art { opacity: .6; }
 .board.has-focus .part.on .art { opacity: 1; }
-.board .part.on .ring, .board .part.sweep .ring { opacity: 1; }
+.board .part.on .ring { opacity: 1; }
 .board .part:focus-visible .ring { opacity: 1; stroke-dasharray: none; }
-.board .silk { font-family: "Geist", sans-serif; font-size: 11px; font-weight: 500; fill: #e9efe6; opacity: .7; pointer-events: none; }
-.board .silk-title { font-size: 15px; font-weight: 600; letter-spacing: .04em; opacity: .55; }
+.board .silk { font-family: "Geist", sans-serif; font-size: 10px; font-weight: 600; letter-spacing: .04em; fill: #eef2ec; opacity: .85; pointer-events: none; }
+.board .silk-title { font-size: 12px; letter-spacing: .08em; opacity: .8; }
 
 .tip {
   position: absolute; left: 0; top: 0; z-index: 5; pointer-events: none;
