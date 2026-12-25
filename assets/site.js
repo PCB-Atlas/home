@@ -52,9 +52,10 @@
       li.style.setProperty("--d", String(i % 5));
       li.innerHTML =
         '<button type="button" class="fam-item" title="' + f.inc + '" style="--c:var(--f-' + f.key + ')" aria-label="' + f.name + ": " + f.inc + ', show on board">' +
-        '<span class="fam-spec">' + window.PCBBoard.specimen(f.key) + "</span>" +
+        '<span class="fam-sw" aria-hidden="true"></span>' +
         '<span class="fam-body"><span class="fam-name">' + f.name + '</span>' +
-        '<span class="fam-count"><i></i>' + n + " on the board</span></span></button>";
+        '<span class="fam-inc">' + f.inc + "</span></span>" +
+        '<span class="fam-count">' + n + "</span></button>";
       li.querySelector("button").addEventListener("click", function () {
         scrollToEl(stage);
         setTimeout(function () { window.PCBBoard.highlightFamily(f.key); }, reduce ? 0 : 500);

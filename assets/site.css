@@ -173,19 +173,18 @@ h1, h2, h3 { font-weight: 500; margin: 0; }
 .fam-grid { list-style: none; margin: 0 auto; padding: 0; max-width: 1080px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
 .fam-item {
   all: unset; box-sizing: border-box; cursor: pointer; width: 100%; height: 100%;
-  display: flex; align-items: center; gap: 12px; padding: 8px 12px 8px 8px;
-  border-radius: 16px; background: var(--surface); transition: background .25s var(--ease);
+  display: flex; align-items: flex-start; gap: 12px; padding: 14px 14px 14px 12px;
+  border-radius: 16px; background: var(--surface); position: relative; overflow: hidden;
+  transition: background .25s var(--ease);
 }
-.fam-item:hover { background: var(--surface-2); }
+.fam-item::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--c); }
+.fam-item:hover { background: color-mix(in srgb, var(--c) 12%, var(--surface)); }
 .fam-item:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
-.fam-spec { flex: none; width: 60px; height: 44px; border-radius: 10px; overflow: hidden; background: #12553a; }
-.spec-svg { display: block; width: 100%; height: 100%; }
-.spec-part { transform-box: fill-box; transform-origin: center; transition: transform .4s var(--ease); }
-.fam-item:hover .spec-part { transform: scale(1.08); }
-.fam-body { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.fam-sw { flex: none; width: 14px; height: 14px; margin-top: 3px; border-radius: 4px; border: 2px solid var(--c); background: color-mix(in srgb, var(--c) 30%, transparent); }
+.fam-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; line-height: 1.3; flex: 1; }
 .fam-name { font-weight: 500; font-size: 15px; letter-spacing: -.01em; }
-.fam-count { display: inline-flex; align-items: center; gap: 6px; margin-top: 3px; font-size: 12.5px; color: var(--fg-3); }
-.fam-count i { width: 7px; height: 7px; border-radius: 2px; background: var(--c); }
+.fam-inc { font-size: 12.5px; color: var(--fg-3); }
+.fam-count { flex: none; font-size: 13px; font-weight: 500; color: var(--fg-2); min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--bg); display: grid; place-items: center; }
 .fine { text-align: center; margin: 20px auto 0; font-size: 15px; color: var(--fg-2); max-width: 44em; }
 
 /* Progress timeline: dashed track, dashed nodes, text alternating above and below */
@@ -260,9 +259,7 @@ h1, h2, h3 { font-weight: 500; margin: 0; }
   .flow { grid-template-columns: 1fr; gap: 10px; }
   .flow-step + .flow-step::before { left: 39px; top: -10px; width: 2px; height: 10px; margin: 0; background: repeating-linear-gradient(180deg, var(--fg-3) 0 3px, transparent 3px 6px); }
   .fam-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .fam-item { gap: 10px; padding: 7px 10px 7px 7px; }
-  .fam-spec { width: 44px; height: 34px; border-radius: 8px; }
-  .fam-name { white-space: normal; font-size: 14.5px; }
+  .fam-inc { display: none; }
   .cta { border-radius: 20px; margin-left: 16px; margin-right: 16px; }
 }
 @media (max-width: 560px) {
