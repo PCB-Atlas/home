@@ -380,7 +380,7 @@
       h += '<g class="part" data-i="' + i + '" data-fam="' + p.fam + '" tabindex="0" role="button" aria-label="' + p.ref + ", " + p.name + '">';
       h += '<g class="art">' + g.pads + '<g filter="url(#sh)">' + g.body + "</g>" + g.silk + "</g>";
       h += '<text class="silk" x="' + lx + '" y="' + ly + '">' + p.ref + "</text>";
-      h += '<rect class="ring" x="' + (b[0] - pad) + '" y="' + (b[1] - pad) + '" width="' + (b[2] + pad * 2) + '" height="' + (b[3] + pad * 2) + '" rx="4" stroke="' + col + '"/>';
+      h += '<rect class="ring" x="' + (b[0] - pad) + '" y="' + (b[1] - pad) + '" width="' + (b[2] + pad * 2) + '" height="' + (b[3] + pad * 2) + '" rx="4" stroke="' + col + '" fill="' + col + '"/>';
       h += '<rect class="hit" x="' + (b[0] - pad) + '" y="' + (b[1] - pad) + '" width="' + (b[2] + pad * 2) + '" height="' + (b[3] + pad * 2) + '"/>';
       h += "</g>";
     });
@@ -478,6 +478,15 @@
       FAMILIES: FAMILIES,
       specimen: specimen,
       count: function (fam) { return PARTS.filter(function (p) { return p.fam === fam; }).length; },
+      previewFamily: function (fam) {
+        if (pinned) return;
+        tip.classList.remove("show");
+        clearTimeout(famTimer);
+        clearOn();
+        if (!fam) return;
+        parts.forEach(function (g) { g.classList.toggle("on", g.dataset.fam === fam); });
+        svg.classList.add("has-focus");
+      },
       highlightFamily: function (fam) {
         hide();
         clearTimeout(famTimer);

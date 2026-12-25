@@ -26,6 +26,22 @@
   function onScroll() { nav.classList.toggle("scrolled", window.scrollY > 8); }
   window.addEventListener("scroll", onScroll, { passive: true });
 
+  /* Colour key under the board */
+  var legend = document.getElementById("legend");
+  if (legend && window.PCBBoard) {
+    window.PCBBoard.FAMILIES.forEach(function (f) {
+      var li = document.createElement("li");
+      li.innerHTML = '<button type="button" style="--c:var(--f-' + f.key + ')" aria-pressed="false"><i></i>' + f.name + "</button>";
+      var b = li.querySelector("button");
+      b.addEventListener("mouseenter", function () { window.PCBBoard.previewFamily(f.key); });
+      b.addEventListener("mouseleave", function () { window.PCBBoard.previewFamily(null); });
+      b.addEventListener("focus", function () { window.PCBBoard.previewFamily(f.key); });
+      b.addEventListener("blur", function () { window.PCBBoard.previewFamily(null); });
+      b.addEventListener("click", function (e) { e.stopPropagation(); window.PCBBoard.highlightFamily(f.key); });
+      legend.appendChild(li);
+    });
+  }
+
   /* Family catalogue */
   var grid = document.getElementById("fam-grid");
   if (grid && window.PCBBoard) {
