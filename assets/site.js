@@ -46,7 +46,6 @@
   var grid = document.getElementById("fam-grid");
   if (grid && window.PCBBoard) {
     window.PCBBoard.FAMILIES.forEach(function (f, i) {
-      var n = window.PCBBoard.count(f.key);
       var li = document.createElement("li");
       li.className = "fam-cell reveal";
       li.style.setProperty("--d", String(i % 5));
@@ -54,8 +53,7 @@
         '<button type="button" class="fam-item" title="' + f.inc + '" style="--c:var(--f-' + f.key + ')" aria-label="' + f.name + ": " + f.inc + ', show on board">' +
         '<span class="fam-sw" aria-hidden="true"></span>' +
         '<span class="fam-body"><span class="fam-name">' + f.name + '</span>' +
-        '<span class="fam-inc">' + f.inc + "</span></span>" +
-        '<span class="fam-count">' + n + "</span></button>";
+        '<span class="fam-inc">' + f.inc + "</span></span></button>";
       li.querySelector("button").addEventListener("click", function () {
         scrollToEl(stage);
         setTimeout(function () { window.PCBBoard.highlightFamily(f.key); }, reduce ? 0 : 500);
