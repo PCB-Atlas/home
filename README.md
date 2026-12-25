@@ -12,9 +12,9 @@ PCB Atlas is an early-stage research project to find every component in a circui
 
 ## What's on the page
 
-- **Interactive board.** An illustrated PCB where every part is outlined in its family colour. Hover or tap a part to see what each stage would report.
+- **Interactive board.** An illustrated PCB where every part is outlined in its family color. Hover or tap a part to see what each stage would report.
 - **How it works.** The two-stage approach: find and sort, then read the details.
-- **Ten families.** The proposed first-pass vocabulary, which doubles as the board's colour key.
+- **Ten families.** The proposed first-pass vocabulary, which doubles as the board's color key.
 - **Progress.** A timeline of where the project stands.
 
 ## Structure
@@ -41,7 +41,7 @@ Then open <http://localhost:8000>.
 ## Editing
 
 - **Board parts:** edit the `PARTS` table in `assets/board.js`. Each entry sets the designator, family, label text, footprint type and position.
-- **Families:** edit `FAMILIES` in `assets/board.js`. Colours are the `--f-*` variables in `assets/site.css`.
+- **Families:** edit `FAMILIES` in `assets/board.js`. Colors are the `--f-*` variables in `assets/site.css`.
 - **Progress:** edit the `timeline` list in `index.html`. Set `data-state` to `done`, `now`, `next` or `later`, and `--cur` on `.timeline-wrap` to the index of the current stage.
 - **Caching:** after changing a file in `assets/`, bump the `?v=` number on its link in `index.html`.
 
