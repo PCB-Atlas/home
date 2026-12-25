@@ -35,9 +35,9 @@
       li.className = "fam-cell reveal";
       li.style.setProperty("--d", String(i % 5));
       li.innerHTML =
-        '<button type="button" class="fam-item" style="--c:var(--f-' + f.key + ')" aria-label="' + f.name + ', show on board">' +
+        '<button type="button" class="fam-item" title="' + f.inc + '" style="--c:var(--f-' + f.key + ')" aria-label="' + f.name + ": " + f.inc + ', show on board">' +
         '<span class="fam-spec">' + window.PCBBoard.specimen(f.key) + "</span>" +
-        '<span class="fam-body"><span class="fam-name">' + f.name + '</span><span class="fam-inc">' + f.inc + "</span>" +
+        '<span class="fam-body"><span class="fam-name">' + f.name + '</span>' +
         '<span class="fam-count"><i></i>' + n + " on the board</span></span></button>";
       li.querySelector("button").addEventListener("click", function () {
         scrollToEl(stage);

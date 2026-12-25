@@ -160,28 +160,23 @@ h1, h2, h3 { font-weight: 500; margin: 0; }
 .flow-text b { font-weight: 500; font-size: 16px; letter-spacing: -.01em; }
 .flow-text span { font-size: 14px; color: var(--fg-2); }
 
-.fam-grid {
-  list-style: none; margin: 0; padding: 0;
-  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px;
-  background: var(--line); border: 1px solid var(--line); border-radius: 24px; overflow: hidden;
-}
-.fam-cell { background: var(--bg); }
+.fam-grid { list-style: none; margin: 0 auto; padding: 0; max-width: 1080px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
 .fam-item {
-  all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; width: 100%; height: 100%;
-  padding: 12px 12px 20px; transition: background .3s var(--ease);
+  all: unset; box-sizing: border-box; cursor: pointer; width: 100%; height: 100%;
+  display: flex; align-items: center; gap: 12px; padding: 8px 12px 8px 8px;
+  border-radius: 16px; background: var(--surface); transition: background .25s var(--ease);
 }
-.fam-item:hover { background: var(--surface); }
-.fam-item:focus-visible { outline: 2px solid var(--fg); outline-offset: -4px; border-radius: 16px; }
-.fam-spec { display: block; border-radius: 14px; overflow: hidden; aspect-ratio: 1.4; background: #12553a; }
+.fam-item:hover { background: var(--surface-2); }
+.fam-item:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+.fam-spec { flex: none; width: 60px; height: 44px; border-radius: 10px; overflow: hidden; background: #12553a; }
 .spec-svg { display: block; width: 100%; height: 100%; }
-.spec-part { transform-box: fill-box; transform-origin: center; transition: transform .5s var(--ease); }
-.fam-item:hover .spec-part { transform: scale(1.06); }
-.fam-body { display: flex; flex-direction: column; gap: 4px; padding: 16px 6px 0; }
-.fam-name { font-weight: 500; font-size: 17px; letter-spacing: -.015em; }
-.fam-inc { font-size: 14px; color: var(--fg-2); line-height: 1.4; min-height: 2.8em; }
-.fam-count { display: inline-flex; align-items: center; gap: 7px; margin-top: 8px; font-size: 13px; color: var(--fg-3); }
-.fam-count i { width: 8px; height: 8px; border-radius: 2px; background: var(--c); }
-.fine { margin: 20px 0 0; font-size: 15px; color: var(--fg-2); max-width: 44em; }
+.spec-part { transform-box: fill-box; transform-origin: center; transition: transform .4s var(--ease); }
+.fam-item:hover .spec-part { transform: scale(1.08); }
+.fam-body { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.fam-name { font-weight: 500; font-size: 15px; letter-spacing: -.01em; }
+.fam-count { display: inline-flex; align-items: center; gap: 6px; margin-top: 3px; font-size: 12.5px; color: var(--fg-3); }
+.fam-count i { width: 7px; height: 7px; border-radius: 2px; background: var(--c); }
+.fine { text-align: center; margin: 20px auto 0; font-size: 15px; color: var(--fg-2); max-width: 44em; }
 
 /* Progress timeline: dashed track, dashed nodes, text alternating above and below */
 .timeline-wrap { --green: #1f9a5a; --node: 44px; position: relative; }
@@ -239,7 +234,7 @@ h1, h2, h3 { font-weight: 500; margin: 0; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1000px) {
-  .fam-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .fam-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 640px; }
 }
 @media (max-width: 760px) {
   .nav-links { display: none; }
@@ -254,7 +249,10 @@ h1, h2, h3 { font-weight: 500; margin: 0; }
   .node p { margin: 0; }
   .flow { grid-template-columns: 1fr; gap: 10px; }
   .flow-step + .flow-step::before { left: 39px; top: -10px; width: 2px; height: 10px; margin: 0; background: repeating-linear-gradient(180deg, var(--fg-3) 0 3px, transparent 3px 6px); }
-  .fam-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); border-radius: 18px; }
+  .fam-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .fam-item { gap: 10px; padding: 7px 10px 7px 7px; }
+  .fam-spec { width: 44px; height: 34px; border-radius: 8px; }
+  .fam-name { white-space: normal; font-size: 14.5px; }
   .cta { border-radius: 20px; margin-left: 16px; margin-right: 16px; }
 }
 @media (max-width: 560px) {
