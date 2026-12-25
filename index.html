@@ -110,22 +110,38 @@
       <h2 class="h2 reveal">Where things stand</h2>
       <p class="section-sub reveal">We'll update this as each step lands.</p>
     </div>
-    <ol class="steps">
-      <li class="step reveal" data-state="done">
-        <span class="step-state">Done</span>
-        <div><h3>Survey public data</h3><p>Catalogued 109 candidate PCB datasets from Kaggle, Hugging Face, Roboflow, Zenodo and university archives.</p></div>
+    <ol class="timeline" aria-label="Project stages">
+      <li class="node reveal" data-state="now" style="--d:0">
+        <span class="dot" aria-hidden="true"></span>
+        <div class="node-text">
+          <span class="node-state">In progress</span>
+          <h3>Survey public data</h3>
+          <p>Cataloguing candidate PCB datasets from Kaggle, Hugging Face, Roboflow, Zenodo and university archives. 109 found so far.</p>
+        </div>
       </li>
-      <li class="step reveal" data-state="now">
-        <span class="step-state">In progress</span>
-        <div><h3>Check terms and collect</h3><p>Reviewing each source's license, then downloading originals with checksums, class maps and citations.</p></div>
+      <li class="node reveal" data-state="next" style="--d:1">
+        <span class="dot" aria-hidden="true"></span>
+        <div class="node-text">
+          <span class="node-state">Next</span>
+          <h3>Check terms and collect</h3>
+          <p>Review each source's license, then download originals with checksums, class maps and citations.</p>
+        </div>
       </li>
-      <li class="step reveal" data-state="next">
-        <span class="step-state">Next</span>
-        <div><h3>Unify the labels</h3><p>Map every source's classes onto the shared families without losing the original labels, masks or rotated boxes.</p></div>
+      <li class="node reveal" data-state="later" style="--d:2">
+        <span class="dot" aria-hidden="true"></span>
+        <div class="node-text">
+          <span class="node-state">Later</span>
+          <h3>Unify the labels</h3>
+          <p>Map every source's classes onto the shared families without losing the original labels, masks or rotated boxes.</p>
+        </div>
       </li>
-      <li class="step reveal" data-state="later">
-        <span class="step-state">Later</span>
-        <div><h3>Train and evaluate</h3><p>Build both stages and test them on board designs the models have never seen.</p></div>
+      <li class="node reveal" data-state="later" style="--d:3">
+        <span class="dot" aria-hidden="true"></span>
+        <div class="node-text">
+          <span class="node-state">Later</span>
+          <h3>Train and evaluate</h3>
+          <p>Build both stages and test them on board designs the models have never seen.</p>
+        </div>
       </li>
     </ol>
   </section>
