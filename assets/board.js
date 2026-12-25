@@ -1,6 +1,6 @@
-/* PCB 7000 — interactive illustrated board.
+/* PCB Atlas — interactive illustrated board.
    Every part is drawn from the PARTS table below; hovering, tapping or focusing
-   one outlines it and shows what PCB 7000 would report for it. */
+   one outlines it and shows what PCB Atlas would report for it. */
 (function () {
   "use strict";
 
@@ -370,8 +370,8 @@
       h += C(p[0], p[1], 14, "url(#gGold)") + C(p[0], p[1], 7.5, "var(--bg)") + C(p[0], p[1], 7.5, "none", 'stroke="#6e5a2c" stroke-width="1"');
     });
     [[96, 556], [930, 92], [700, 80]].forEach(function (p) { h += C(p[0], p[1], 8, "#0b3424") + C(p[0], p[1], 3.6, "url(#gGold)"); });
-    h += '<text class="silk silk-title" x="236" y="566">PCB 7000  REV A</text>';
-    h += '<text class="silk" x="370" y="566" opacity=".55">PCB ATLAS 2026</text>';
+    h += '<text class="silk silk-title" x="236" y="566">PCB ATLAS  REV A</text>';
+    h += '<text class="silk" x="384" y="566" opacity=".55">2026</text>';
 
     PARTS.forEach(function (p, i) {
       var b = p.b, pad = 7, col = "var(--f-" + p.fam + ")";

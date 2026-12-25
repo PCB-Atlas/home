@@ -4,11 +4,11 @@
 
 <h1 align="center">PCB Atlas</h1>
 
-<p align="center">Home page for PCB Atlas and its first project, <b>PCB 7000</b>.</p>
+<p align="center">Home page for the PCB Atlas project.</p>
 
 ---
 
-PCB 7000 is an early-stage research project to find every component in a circuit board photo and identify it, from broad family down to package and markings. This repository holds the single-page site that introduces it.
+PCB Atlas is an early-stage research project to find every component in a circuit board photo and identify it, from broad family down to package and markings. This repository holds the single-page site that introduces it.
 
 ## What's on the page
 
