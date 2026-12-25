@@ -8,9 +8,6 @@
   --surface-2: #ebebea;
   --ease: cubic-bezier(.2, .7, .2, 1);
 
-  --stage-a: #dfe8e2;
-  --stage-b: #c9d8e6;
-  --stage-c: #e9e2d6;
 
   --f-resistor: #E3A92B;
   --f-capacitor: #2BA6CF;
@@ -27,13 +24,11 @@
   :root:not([data-theme="light"]) {
     --bg: #0d0d0d; --fg: #f2f2f2; --fg-2: #a6a6a6; --fg-3: #6f6f6f;
     --line: #232323; --surface: #171717; --surface-2: #222222;
-    --stage-a: #17241d; --stage-b: #152030; --stage-c: #231f19;
   }
 }
 :root[data-theme="dark"] {
   --bg: #0d0d0d; --fg: #f2f2f2; --fg-2: #a6a6a6; --fg-3: #6f6f6f;
   --line: #232323; --surface: #171717; --surface-2: #222222;
-  --stage-a: #17241d; --stage-b: #152030; --stage-c: #231f19;
 }
 
 * { box-sizing: border-box; }
@@ -95,16 +90,9 @@ h1, h2, h3 { font-weight: 500; margin: 0; }
 .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 34px; }
 
 /* ---------- Board stage ---------- */
-.stage-wrap { max-width: 1320px; margin: 0 auto; padding: 0 24px; }
-.stage {
-  position: relative; border-radius: 28px; overflow: hidden;
-  padding: clamp(18px, 5vw, 72px);
-  background:
-    radial-gradient(120% 90% at 0% 0%, var(--stage-a) 0%, transparent 60%),
-    radial-gradient(110% 90% at 100% 100%, var(--stage-b) 0%, transparent 60%),
-    var(--stage-c);
-}
-.board { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 24px 34px rgb(14 40 28 / .26)) drop-shadow(0 4px 8px rgb(14 40 28 / .2)); }
+.stage-wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+.stage { position: relative; padding: 8px 0 0; }
+.board { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 40px 48px rgb(10 30 20 / .22)) drop-shadow(0 8px 14px rgb(10 30 20 / .18)); }
 .board .part { cursor: pointer; outline: none; }
 .board .part .hit { fill: transparent; }
 .board .part .ring { fill: none; stroke-width: 2; opacity: 0; transition: opacity .2s var(--ease); }
@@ -215,7 +203,6 @@ h1, h2, h3 { font-weight: 500; margin: 0; }
   .cards { grid-template-columns: 1fr; }
   .card { min-height: 360px; padding: 26px 24px 0; }
   .fam-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .stage { border-radius: 20px; }
   .cta { border-radius: 20px; margin-left: 16px; margin-right: 16px; }
 }
 @media (max-width: 560px) {

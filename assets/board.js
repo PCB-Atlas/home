@@ -367,7 +367,7 @@
     h += "</g>";
     // mounting holes and fiducials
     [[48, 48], [952, 48], [48, 552], [952, 552]].forEach(function (p) {
-      h += C(p[0], p[1], 14, "url(#gGold)") + C(p[0], p[1], 7.5, "var(--stage-c)") + C(p[0], p[1], 7.5, "none", 'stroke="#6e5a2c" stroke-width="1"');
+      h += C(p[0], p[1], 14, "url(#gGold)") + C(p[0], p[1], 7.5, "var(--bg)") + C(p[0], p[1], 7.5, "none", 'stroke="#6e5a2c" stroke-width="1"');
     });
     [[96, 556], [930, 92], [700, 80]].forEach(function (p) { h += C(p[0], p[1], 8, "#0b3424") + C(p[0], p[1], 3.6, "url(#gGold)"); });
     h += '<text class="silk silk-title" x="236" y="566">PCB 7000  REV A</text>';
