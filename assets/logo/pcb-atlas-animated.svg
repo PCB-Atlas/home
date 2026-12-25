@@ -1,50 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="512" height="512" role="img" aria-label="PCB Atlas">
   <title>PCB Atlas</title>
   <style>
-    .bg { fill: #0d0d0d; }
-    .fg { fill: #f4f4f4; }
-    .br, .pin { fill: none; stroke: #f4f4f4; stroke-linecap: round; stroke-linejoin: round; }
-    .br { stroke-width: 7; }
-    .pin { stroke-width: 4; }
-    .led { fill: #2fd07b; }
-    .ring { fill: none; stroke: #2fd07b; stroke-width: 2; opacity: 0; }
-    .scan { fill: #2fd07b; opacity: 0; }
-
-    .br, .chip, .led, .ring, .scan { transform-box: view-box; }
-    .br    { transform-origin: 60px 60px; animation: br 6s cubic-bezier(.2,.7,.2,1) infinite; }
-    .chip  { transform-origin: 60px 60px; animation: chip 6s cubic-bezier(.2,.7,.2,1) infinite; }
-    .pin   { stroke-dasharray: 8; animation: pin 6s ease-out infinite; }
-    .led   { transform-origin: 50px 50px; animation: led 6s cubic-bezier(.3,1.6,.5,1) infinite; }
-    .ring  { transform-origin: 50px 50px; animation: ring 6s ease-out infinite; }
-    .scan  { animation: scan 6s cubic-bezier(.45,0,.55,1) infinite; }
-
-    @keyframes br   { 0% { transform: scale(1.3); opacity: 0; } 14%, 88% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.3); opacity: 0; } }
-    @keyframes chip { 0%, 6% { transform: scale(.7); opacity: 0; } 20%, 90% { transform: scale(1); opacity: 1; } 100% { transform: scale(.9); opacity: 0; } }
-    @keyframes pin  { 0%, 16% { stroke-dashoffset: 8; } 28%, 90% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 8; } }
-    @keyframes led  { 0%, 26% { transform: scale(0); } 34%, 90% { transform: scale(1); } 100% { transform: scale(0); } }
-    @keyframes ring { 0%, 34% { transform: scale(1); opacity: 0; } 36% { opacity: .8; } 52%, 100% { transform: scale(3.2); opacity: 0; } }
-    @keyframes scan { 0%, 44% { transform: translateY(0); opacity: 0; } 47% { opacity: .9; } 66% { opacity: .9; } 70%, 100% { transform: translateY(62px); opacity: 0; } }
-
-    @media (prefers-reduced-motion: reduce) {
-      .br, .chip, .pin, .led, .ring, .scan { animation: none; }
-    }
+    .ink { fill: #16223A; } .mid { fill: #A3AEC2; } .cu { fill: #C4692B; } .gap { stroke: #FFFFFF; stroke-width: 3; stroke-linejoin: round; }
+    .l { transform-box: view-box; }
+    .l1 { animation: drop 4.8s cubic-bezier(.2,.8,.25,1.15) infinite; }
+    .l2 { animation: drop 4.8s cubic-bezier(.2,.8,.25,1.15) .12s infinite; }
+    .l3 { animation: drop 4.8s cubic-bezier(.2,.8,.25,1.15) .24s infinite; }
+    .chip { transform-box: fill-box; transform-origin: center; animation: pop 4.8s cubic-bezier(.3,1.6,.5,1) .5s infinite; }
+    @keyframes drop { 0% { transform: translateY(-22px); opacity: 0; } 14%, 86% { transform: none; opacity: 1; } 100% { transform: translateY(12px); opacity: 0; } }
+    @keyframes pop  { 0%, 6% { transform: scale(0); } 16%, 84% { transform: scale(1); } 94%, 100% { transform: scale(0); } }
+    @media (prefers-reduced-motion: reduce) { .l1, .l2, .l3, .chip { animation: none; } }
   </style>
-  <rect class="bg" width="120" height="120"/>
-
-  <!-- detection brackets -->
-  <path class="br" d="M16 38 V24 Q16 16 24 16 H38"/>
-  <path class="br" d="M82 16 H96 Q104 16 104 24 V38"/>
-  <path class="br" d="M104 82 V96 Q104 104 96 104 H82"/>
-  <path class="br" d="M38 104 H24 Q16 104 16 96 V82"/>
-
-  <!-- component -->
-  <g class="chip">
-    <path class="pin" d="M52 40 V32 M68 40 V32 M52 80 V88 M68 80 V88 M40 52 H32 M40 68 H32 M80 52 H88 M80 68 H88"/>
-    <rect class="fg" x="40" y="40" width="40" height="40" rx="8"/>
-  </g>
-  <circle class="ring" cx="50" cy="50" r="4"/>
-  <circle class="led" cx="50" cy="50" r="4.5"/>
-
-  <!-- scan line -->
-  <rect class="scan" x="26" y="29" width="68" height="2" rx="1"/>
+  <rect width="120" height="120" fill="#FFFFFF"/>
+  <polygon class="l l1 mid" points="60,58 102,78 60,98 18,78"/>
+  <polygon class="l l2 ink gap" points="60,44 102,64 60,84 18,64"/>
+  <g class="l l3"><polygon class="cu gap" points="60,22 102,42 60,62 18,42"/><polygon class="chip ink" points="60,33 76,41 60,49 44,41"/></g>
 </svg>
