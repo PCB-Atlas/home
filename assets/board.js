@@ -240,39 +240,39 @@
   /* ---------- the board ---------- */
   var CER = "url(#gCer)";
   var PARTS = [
-    { ref: "U1", fam: "ic", name: "Microcontroller", s2: "QFP-64 package, top marking readable", type: "qfp", b: [425, 225, 150, 150], o: { pins: 16, mark: "STM32F4", mark2: "2617 ARM" }, lbl: [425, 212] },
-    { ref: "U2", fam: "ic", name: "Flash memory", s2: "SOIC-8 package, part number readable", type: "soic", b: [690, 178, 72, 58], o: { mark: "25Q64" } },
-    { ref: "U3", fam: "ic", name: "Voltage regulator", s2: "SOT-223 package. The marking is checked, since the package alone can't confirm what the part does", type: "sot223", b: [215, 88, 64, 66] },
+    { ref: "U1", fam: "ic", name: "Microcontroller", s2: "QFP-64, marking readable", type: "qfp", b: [425, 225, 150, 150], o: { pins: 16, mark: "STM32F4", mark2: "2617 ARM" }, lbl: [425, 212] },
+    { ref: "U2", fam: "ic", name: "Flash memory", s2: "SOIC-8, part number readable", type: "soic", b: [690, 178, 72, 58], o: { mark: "25Q64" } },
+    { ref: "U3", fam: "ic", name: "Voltage regulator", s2: "SOT-223, marking read to confirm function", type: "sot223", b: [215, 88, 64, 66] },
 
     { ref: "J1", fam: "connector", name: "USB-C port", s2: "USB Type-C receptacle", type: "usbc", b: [8, 250, 80, 100], lbl: [30, 238] },
-    { ref: "J2", fam: "connector", name: "Pin header", s2: "2 × 10 header. Pitch needs a scale reference to confirm", type: "header", b: [350, 36, 300, 54], o: { cols: 10, rows: 2 }, lbl: [662, 70] },
+    { ref: "J2", fam: "connector", name: "Pin header", s2: "2 × 10 header, pitch needs a scale reference", type: "header", b: [350, 36, 300, 54], o: { cols: 10, rows: 2 }, lbl: [662, 70] },
     { ref: "J3", fam: "connector", name: "Screw terminal", s2: "3-position terminal block", type: "terminal", b: [900, 396, 96, 144], o: { n: 3 }, lbl: [900, 386] },
 
-    { ref: "C1", fam: "capacitor", name: "Electrolytic capacitor", s2: "Electrolytic, polarity band visible, marked 470 µF 16 V", type: "elcap", b: [124, 284, 92, 92], lbl: [224, 300] },
-    { ref: "C2", fam: "capacitor", name: "Electrolytic capacitor", s2: "Electrolytic, marked 100 µF 25 V", type: "elcap", b: [134, 432, 72, 72], lbl: [214, 446] },
-    { ref: "C3", fam: "capacitor", name: "Ceramic capacitor", s2: "No visible marking, so the broad family is kept", type: "chip", b: [392, 190, 22, 12], o: { body: CER } },
-    { ref: "C4", fam: "capacitor", name: "Ceramic capacitor", s2: "No visible marking, so the broad family is kept", type: "chip", b: [586, 190, 22, 12], o: { body: CER } },
-    { ref: "C5", fam: "capacitor", name: "Ceramic capacitor", s2: "No visible marking, so the broad family is kept", type: "chip", b: [392, 398, 22, 12], o: { body: CER }, lbl: [392, 426] },
-    { ref: "C6", fam: "capacitor", name: "Ceramic capacitor", s2: "No visible marking, so the broad family is kept", type: "chip", b: [586, 398, 22, 12], o: { body: CER }, lbl: [586, 426] },
-    { ref: "C7", fam: "capacitor", name: "Ceramic capacitor", s2: "No visible marking, so the broad family is kept", type: "chip", b: [600, 262, 13, 26], o: { body: CER }, lbl: [620, 279] },
-    { ref: "C8", fam: "capacitor", name: "Ceramic capacitor", s2: "No visible marking, so the broad family is kept", type: "chip", b: [600, 312, 13, 26], o: { body: CER }, lbl: [620, 329] },
+    { ref: "C1", fam: "capacitor", name: "Electrolytic capacitor", s2: "Electrolytic, 470 µF 16 V", type: "elcap", b: [124, 284, 92, 92], lbl: [224, 300] },
+    { ref: "C2", fam: "capacitor", name: "Electrolytic capacitor", s2: "Electrolytic, 100 µF 25 V", type: "elcap", b: [134, 432, 72, 72], lbl: [214, 446] },
+    { ref: "C3", fam: "capacitor", name: "Ceramic capacitor", s2: "Unmarked, so the broad family is kept", type: "chip", b: [392, 190, 22, 12], o: { body: CER } },
+    { ref: "C4", fam: "capacitor", name: "Ceramic capacitor", s2: "Unmarked, so the broad family is kept", type: "chip", b: [586, 190, 22, 12], o: { body: CER } },
+    { ref: "C5", fam: "capacitor", name: "Ceramic capacitor", s2: "Unmarked, so the broad family is kept", type: "chip", b: [392, 398, 22, 12], o: { body: CER }, lbl: [392, 426] },
+    { ref: "C6", fam: "capacitor", name: "Ceramic capacitor", s2: "Unmarked, so the broad family is kept", type: "chip", b: [586, 398, 22, 12], o: { body: CER }, lbl: [586, 426] },
+    { ref: "C7", fam: "capacitor", name: "Ceramic capacitor", s2: "Unmarked, so the broad family is kept", type: "chip", b: [600, 262, 13, 26], o: { body: CER }, lbl: [620, 279] },
+    { ref: "C8", fam: "capacitor", name: "Ceramic capacitor", s2: "Unmarked, so the broad family is kept", type: "chip", b: [600, 312, 13, 26], o: { body: CER }, lbl: [620, 329] },
 
-    { ref: "R1", fam: "resistor", name: "Chip resistor", s2: "0603 package, code 103, which reads as 10 kΩ", type: "chip", b: [600, 498, 28, 13], o: { code: "103" }, lbl: [638, 508] },
-    { ref: "R2", fam: "resistor", name: "Chip resistor", s2: "0603 package, code 472, which reads as 4.7 kΩ", type: "chip", b: [600, 522, 28, 13], o: { code: "472" }, lbl: [638, 532] },
-    { ref: "R3", fam: "resistor", name: "Chip resistor", s2: "0603 package, code 220, which reads as 22 Ω", type: "chip", b: [600, 546, 28, 13], o: { code: "220" }, lbl: [638, 556] },
-    { ref: "R4", fam: "resistor", name: "Chip resistor", s2: "LED current limit, code 331, which reads as 330 Ω", type: "chip", b: [776, 104, 28, 13], o: { code: "331" } },
-    { ref: "R5", fam: "resistor", name: "Chip resistor", s2: "LED current limit, code 331, which reads as 330 Ω", type: "chip", b: [776, 134, 28, 13], o: { code: "331" }, lbl: [776, 164] },
+    { ref: "R1", fam: "resistor", name: "Chip resistor", s2: "Code 103, read as 10 kΩ", type: "chip", b: [600, 498, 28, 13], o: { code: "103" }, lbl: [638, 508] },
+    { ref: "R2", fam: "resistor", name: "Chip resistor", s2: "Code 472, read as 4.7 kΩ", type: "chip", b: [600, 522, 28, 13], o: { code: "472" }, lbl: [638, 532] },
+    { ref: "R3", fam: "resistor", name: "Chip resistor", s2: "Code 220, read as 22 Ω", type: "chip", b: [600, 546, 28, 13], o: { code: "220" }, lbl: [638, 556] },
+    { ref: "R4", fam: "resistor", name: "Chip resistor", s2: "Code 331, read as 330 Ω", type: "chip", b: [776, 104, 28, 13], o: { code: "331" } },
+    { ref: "R5", fam: "resistor", name: "Chip resistor", s2: "Code 331, read as 330 Ω", type: "chip", b: [776, 134, 28, 13], o: { code: "331" }, lbl: [776, 164] },
 
-    { ref: "L1", fam: "inductor", name: "Power inductor", s2: "Shielded, code 4R7, which reads as 4.7 µH", type: "inductor", b: [300, 196, 64, 64], lbl: [300, 182], o: { code: "4R7" } },
+    { ref: "L1", fam: "inductor", name: "Power inductor", s2: "Shielded, code 4R7, read as 4.7 µH", type: "inductor", b: [300, 196, 64, 64], lbl: [300, 182], o: { code: "4R7" } },
 
-    { ref: "D1", fam: "diode", name: "Schottky diode", s2: "SMA package, cathode band visible", type: "sma", b: [72, 142, 52, 26], lbl: [72, 130] },
+    { ref: "D1", fam: "diode", name: "Schottky diode", s2: "SMA, cathode band visible", type: "sma", b: [72, 142, 52, 26], lbl: [72, 130] },
     { ref: "D2", fam: "diode", name: "Status LED", s2: "LED subtype, 0603, green lens", type: "led", b: [838, 104, 24, 13], o: { color: "#3fbf6e" }, lbl: [870, 114] },
     { ref: "D3", fam: "diode", name: "Power LED", s2: "LED subtype, 0603, red lens", type: "led", b: [838, 134, 24, 13], o: { color: "#e2504a" }, lbl: [870, 144] },
 
-    { ref: "Q1", fam: "transistor", name: "Small-signal MOSFET", s2: "SOT-23 package. Top code is read before naming the device", type: "sot23", b: [720, 326, 28, 30], lbl: [754, 345] },
-    { ref: "Q2", fam: "transistor", name: "Power MOSFET", s2: "DPAK package, marking readable", type: "dpak", b: [786, 418, 66, 74], lbl: [786, 406] },
+    { ref: "Q1", fam: "transistor", name: "Small-signal MOSFET", s2: "SOT-23, top code read before naming it", type: "sot23", b: [720, 326, 28, 30], lbl: [754, 345] },
+    { ref: "Q2", fam: "transistor", name: "Power MOSFET", s2: "DPAK, marking readable", type: "dpak", b: [786, 418, 66, 74], lbl: [786, 406] },
 
-    { ref: "Y1", fam: "timing", name: "Crystal", s2: "HC-49 package, marked 16.000 MHz", type: "crystal", b: [460, 440, 80, 28], o: { code: "16.000" }, lbl: [460, 486] },
+    { ref: "Y1", fam: "timing", name: "Crystal", s2: "HC-49, 16.000 MHz", type: "crystal", b: [460, 440, 80, 28], o: { code: "16.000" }, lbl: [460, 486] },
 
     { ref: "SW1", fam: "switch", name: "Push button", s2: "Tactile switch, momentary", type: "tactile", b: [692, 474, 58, 58], lbl: [692, 462] },
     { ref: "SW2", fam: "switch", name: "DIP switch", s2: "4-position DIP switch", type: "dip", b: [300, 470, 96, 44], lbl: [300, 456] },
