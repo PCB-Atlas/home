@@ -26,18 +26,19 @@
   function onScroll() { nav.classList.toggle("scrolled", window.scrollY > 8); }
   window.addEventListener("scroll", onScroll, { passive: true });
 
-  /* Family tiles */
+  /* Family catalogue */
   var grid = document.getElementById("fam-grid");
   if (grid && window.PCBBoard) {
     window.PCBBoard.FAMILIES.forEach(function (f, i) {
       var n = window.PCBBoard.count(f.key);
       var li = document.createElement("li");
-      li.className = "reveal";
+      li.className = "fam-cell reveal";
       li.style.setProperty("--d", String(i % 5));
       li.innerHTML =
         '<button type="button" class="fam-item" style="--c:var(--f-' + f.key + ')" aria-label="' + f.name + ', show on board">' +
-        '<span class="fam-sw"></span><span class="fam-name">' + f.name + '</span><span class="fam-inc">' + f.inc + "</span>" +
-        '<span class="fam-count">' + n + (n === 1 ? " part" : " parts") + " on the board above</span></button>";
+        '<span class="fam-spec">' + window.PCBBoard.specimen(f.key) + "</span>" +
+        '<span class="fam-body"><span class="fam-name">' + f.name + '</span><span class="fam-inc">' + f.inc + "</span>" +
+        '<span class="fam-count"><i></i>' + n + " on the board</span></span></button>";
       li.querySelector("button").addEventListener("click", function () {
         scrollToEl(stage);
         setTimeout(function () { window.PCBBoard.highlightFamily(f.key); }, reduce ? 0 : 500);

@@ -389,6 +389,22 @@
     svg.innerHTML = h;
   }
 
+  /* A single representative part on a patch of solder mask, for the family catalogue. */
+  var SPECIMEN = { resistor: "R1", capacitor: "C1", inductor: "L1", diode: "D1", transistor: "Q2",
+                   ic: "U2", connector: "J1", "switch": "SW1", timing: "Y1", fuse: "F1" };
+  function specimen(fam) {
+    var p = PARTS.filter(function (q) { return q.ref === SPECIMEN[fam]; })[0];
+    if (!p) return "";
+    var b = p.b, g = draw[p.type](b, p.o || {});
+    var cx = b[0] + b[2] / 2, cy = b[1] + b[3] / 2;
+    var W = Math.max(b[2] * 1.9 + 24, b[3] * 1.9 * 1.4 + 24), H = W / 1.4;
+    var vx = cx - W / 2, vy = cy - H / 2;
+    return '<svg class="spec-svg" viewBox="' + r1(vx) + " " + r1(vy) + " " + r1(W) + " " + r1(H) + '" aria-hidden="true" preserveAspectRatio="xMidYMid slice">' +
+      R(vx, vy, W, H, "url(#gMask)") +
+      '<g class="spec-part">' + g.pads + '<g filter="url(#sh)">' + g.body + "</g>" + g.silk + "</g>" +
+      R(vx, vy, W, H, "url(#gLight)") + "</svg>";
+  }
+
   /* ---------- interaction ---------- */
   function init() {
     var svg = document.getElementById("board");
@@ -460,6 +476,7 @@
 
     window.PCBBoard = {
       FAMILIES: FAMILIES,
+      specimen: specimen,
       count: function (fam) { return PARTS.filter(function (p) { return p.fam === fam; }).length; },
       highlightFamily: function (fam) {
         hide();
