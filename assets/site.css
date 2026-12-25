@@ -60,7 +60,7 @@ h1, h2, h3 { font-weight: 500; margin: 0; }
 .nav.scrolled { border-bottom-color: var(--line); }
 .nav-inner { max-width: 1240px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; gap: 32px; }
 .brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 600; font-size: 16px; text-decoration: none; letter-spacing: -.01em; }
-.brand svg { width: 20px; height: 20px; }
+
 .nav-links { display: flex; gap: 26px; margin-right: auto; }
 .nav-links a { text-decoration: none; font-size: 14.5px; color: var(--fg-2); transition: color .2s; }
 .nav-links a:hover { color: var(--fg); }
@@ -231,4 +231,37 @@ h1, h2, h3 { font-weight: 500; margin: 0; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
   .pulse::after { animation: none; }
   .tip, .board .art, .board .part .ring { transition: none; }
+}
+
+/* ---------- Logo ---------- */
+.brand .logo { width: 24px; height: 24px; overflow: visible; }
+.logo .lg-br, .logo .lg-pin { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+.logo .lg-br { stroke-width: 9; }
+.logo .lg-pin { stroke-width: 5; }
+.logo rect:not(.lg-scan) { fill: currentColor; }
+.logo .lg-led { fill: #2fd07b; }
+.logo .lg-scan { fill: #2fd07b; opacity: 0; }
+.logo .lg-br, .logo .lg-chip, .logo .lg-led, .logo .lg-scan { transform-box: view-box; transform-origin: 60px 60px; }
+.logo .lg-led { transform-origin: 50px 50px; }
+
+/* intro once on load */
+.logo-live .lg-br   { animation: lg-br 1s var(--ease) both; }
+.logo-live .lg-chip { animation: lg-chip .9s var(--ease) .15s both; }
+.logo-live .lg-pin  { stroke-dasharray: 8; animation: lg-pin .6s ease-out .45s both; }
+.logo-live .lg-led  { animation: lg-led .5s cubic-bezier(.3,1.6,.5,1) .8s both; }
+.logo-live .lg-scan { animation: lg-scan 1s cubic-bezier(.45,0,.55,1) 1.1s both; }
+/* replay the lock + scan on hover */
+.brand:hover .logo-live .lg-br { animation: lg-lock .6s var(--ease); }
+.brand:hover .logo-live .lg-scan { animation: lg-scan .9s cubic-bezier(.45,0,.55,1); }
+
+@keyframes lg-br   { from { transform: scale(1.35); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes lg-chip { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes lg-pin  { from { stroke-dashoffset: 8; } to { stroke-dashoffset: 0; } }
+@keyframes lg-led  { from { transform: scale(0); } to { transform: none; } }
+@keyframes lg-scan { 0% { transform: translateY(0); opacity: 0; } 15%, 80% { opacity: .95; } 100% { transform: translateY(62px); opacity: 0; } }
+@keyframes lg-lock { 0% { transform: none; } 45% { transform: scale(.88); } 100% { transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-live .lg-br, .logo-live .lg-chip, .logo-live .lg-pin, .logo-live .lg-led, .logo-live .lg-scan,
+  .brand:hover .logo-live .lg-br, .brand:hover .logo-live .lg-scan { animation: none; }
 }
