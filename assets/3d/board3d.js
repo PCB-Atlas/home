@@ -7,6 +7,7 @@ import { BOARD, LAYERS, THICKNESS, layerStack } from './layout.js';
 import { maskTexture, copperTexture, coreTexture, shadowTexture } from './textures.js';
 import { buildPart } from './parts3d.js';
 import { setupInteraction } from './interact.js';
+import { setupControls } from './controls.js';
 
 const data = window.PCBData;
 const stage = document.getElementById('stage');
@@ -169,6 +170,7 @@ async function init() {
   resetView();
   setExplode(state.t);
   setupInteraction({ data, stage, canvas: renderer.domElement, camera, partsGroup: state.parts, state, requestRender });
+  setupControls({ host, state, setExplode, camera, controls, resetView, requestRender, defaultT: 0.6, reduceMotion });
   window.PCB3D = { state, setExplode, resetView, requestRender, camera, controls, scene, THREE };
 }
 

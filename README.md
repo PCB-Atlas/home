@@ -14,7 +14,13 @@
 python3 -m http.server 8000
 ```
 
-Open <http://localhost:8000>. Plain HTML, CSS and JavaScript, no build step.
+Open <http://localhost:8000>. Plain HTML, CSS and JavaScript, no build step. three.js loads from jsDelivr.
+
+Tests (layout math):
+
+```bash
+node tests/layout.test.mjs
+```
 
 ## Files
 
@@ -23,7 +29,8 @@ Open <http://localhost:8000>. Plain HTML, CSS and JavaScript, no build step.
 | `index.html` | Page markup and progress timeline |
 | `assets/site.css` | Styles and family colors (`--f-*`) |
 | `assets/site.js` | Navigation, family key and grid |
-| `assets/board.js` | Board drawing, `PARTS` and `FAMILIES` tables |
+| `assets/board.js` | `PARTS` and `FAMILIES` tables, flat SVG board (fallback without WebGL) |
+| `assets/3d/` | 3D board: scene, layer textures, part models, hover and controls |
 | `assets/logo/` | Logo mark, animated logo, avatar PNG |
 
 ## Updating

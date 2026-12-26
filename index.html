@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=16">
+<link rel="stylesheet" href="assets/site.css?v=17">
 </head>
 <body>
 
@@ -54,6 +54,19 @@
     <div class="stage" id="stage">
       <svg class="board" id="board" viewBox="0 0 1000 600" role="group" aria-label="Illustrated circuit board. Each component can be selected to see what PCB Atlas would report for it."></svg>
       <div class="board3d" id="board3d"></div>
+      <div class="b3-controls" id="b3-controls">
+        <div class="b3-seg" role="group" aria-label="Board view">
+          <button type="button" data-view="assembled" aria-pressed="false">Assembled</button>
+          <button type="button" data-view="exploded" aria-pressed="true">Exploded</button>
+        </div>
+        <label class="b3-spacing">Layer spacing <input type="range" id="b3-spacing" min="0" max="100" step="1" value="60"></label>
+        <span class="b3-hint"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 0 1 9-3M13 8a5 5 0 0 1-9 3M12 2.5V5H9.5M4 13.5V11h2.5"/></svg>Drag to rotate</span>
+        <div class="b3-zoom">
+          <button type="button" data-zoom="out" aria-label="Zoom out"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8"/></svg></button>
+          <button type="button" data-zoom="in" aria-label="Zoom in"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8M8 4v8"/></svg></button>
+          <button type="button" data-zoom="reset" aria-label="Reset view"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8a4.5 4.5 0 1 0 1.3-3.2M3.5 3v2.5H6"/></svg></button>
+        </div>
+      </div>
       <div class="tip" id="tip" role="status" aria-live="polite" hidden></div>
     </div>
     <ul class="legend reveal" id="legend" aria-label="Component families"></ul>
@@ -177,6 +190,6 @@
 <script src="assets/board.js?v=17"></script>
 <script src="assets/site.js?v=15"></script>
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
-<script type="module" src="assets/3d/board3d.js?v=20"></script>
+<script type="module" src="assets/3d/board3d.js?v=21"></script>
 </body>
 </html>
