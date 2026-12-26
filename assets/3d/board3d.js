@@ -91,6 +91,13 @@ export function resetView() {
   requestRender();
 }
 
+// A resolution query only matches one pixel ratio, so re-arm it at the new
+// ratio every time it changes (browser zoom, moving to another screen).
+function watchPixelRatio() {
+  matchMedia('(resolution: ' + (window.devicePixelRatio || 1) + 'dppx)')
+    .addEventListener('change', () => { resize(); watchPixelRatio(); }, { once: true });
+}
+
 function resize() {
   const w = host.clientWidth, h = host.clientHeight;
   if (!w || !h) return;
@@ -185,7 +192,7 @@ async function init() {
 
   stage.classList.add('is-3d');
   new ResizeObserver(resize).observe(host);
-  matchMedia('(resolution: ' + devicePixelRatio + 'dppx)').addEventListener('change', resize);
+  watchPixelRatio();
   new IntersectionObserver(es => {
     visible = es[0].isIntersecting;
     if (visible) requestRender();
