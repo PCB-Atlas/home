@@ -2,7 +2,7 @@
 
 const ease = t => 1 - Math.pow(1 - t, 3);
 
-export function setupControls({ host, state, setExplode, camera, controls, resetView, requestRender, defaultT, reduceMotion }) {
+export function setupControls({ host, state, setExplode, camera, controls, resetView, requestRender, defaultT, reduceMotion, baseDistance }) {
   const bar = document.getElementById('b3-controls');
   const slider = document.getElementById('b3-spacing');
   const viewBtns = bar.querySelectorAll('[data-view]');
@@ -32,10 +32,10 @@ export function setupControls({ host, state, setExplode, camera, controls, reset
   });
 
   // Zoom by buttons only; the wheel always scrolls the page.
-  const baseDistance = camera.position.distanceTo(controls.target);
   function zoom(factor) {
     const off = camera.position.clone().sub(controls.target);
-    const d = Math.min(baseDistance * 1.6, Math.max(baseDistance * 0.6, off.length() * factor));
+    const base = baseDistance();
+    const d = Math.min(base * 1.6, Math.max(base * 0.6, off.length() * factor));
     camera.position.copy(controls.target).add(off.setLength(d));
     controls.update();
     requestRender();

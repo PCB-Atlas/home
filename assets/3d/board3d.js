@@ -58,9 +58,28 @@ export function setExplode(t) {
   requestRender();
 }
 
-function fitDistance() {
-  const diag = Math.hypot(BOARD.w, BOARD.h);
-  return (diag / 2) / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * 0.84;
+// Camera distance at which the exploded board fills the frame: about 76% of the
+// width on wide screens and 94% on phones, never more than 92% of the height.
+const FIT = { wide: 0.76, narrow: 0.94, height: 0.92, narrowBelow: 560 };
+const CORNERS = [];
+[-480, 480].forEach(x => [-280, 280].forEach(z => [-40, 100].forEach(y => CORNERS.push(new THREE.Vector3(x, y, z)))));
+function fillAt(d) {
+  const cam = camera.clone();
+  cam.position.setFromSphericalCoords(d, DEFAULT_VIEW.polar, DEFAULT_VIEW.azimuth);
+  cam.lookAt(0, 0, 0);
+  cam.updateMatrixWorld();
+  const xs = [], ys = [];
+  CORNERS.forEach(c => { const v = c.clone().project(cam); xs.push(v.x); ys.push(v.y); });
+  return { x: (Math.max(...xs) - Math.min(...xs)) / 2, y: (Math.max(...ys) - Math.min(...ys)) / 2 };
+}
+export function fitDistance() {
+  const target = host.clientWidth < FIT.narrowBelow ? FIT.narrow : FIT.wide;
+  let d = 2000;
+  for (let i = 0; i < 4; i++) {
+    const f = fillAt(d);
+    d *= Math.max(f.x / target, f.y / FIT.height);
+  }
+  return d;
 }
 
 export function resetView() {
@@ -79,6 +98,13 @@ function resize() {
   renderer.setSize(w, h, false);
   camera.aspect = w / h;
   camera.updateProjectionMatrix();
+  if (controls && DEFAULT_VIEW.distance) {
+    // Refit when the frame changes shape; keep the user's zoom ratio.
+    const ratio = camera.position.distanceTo(controls.target) / (DEFAULT_VIEW.distance || 1);
+      const off = camera.position.clone().sub(controls.target);
+    camera.position.copy(controls.target).add(off.setLength(DEFAULT_VIEW.distance * ratio));
+    controls.update();
+  }
   requestRender();
 }
 
@@ -132,7 +158,6 @@ async function init() {
   scene.add(sun, new THREE.AmbientLight(0xffffff, 0.25));
 
   camera = new THREE.PerspectiveCamera(30, 1000 / 620, 10, 8000);
-  DEFAULT_VIEW.distance = fitDistance();
 
   shadow = new THREE.Mesh(
     new THREE.PlaneGeometry(BOARD.w * 1.5, BOARD.h * 1.6),
@@ -167,11 +192,12 @@ async function init() {
   }).observe(host);
 
   resize();
+  DEFAULT_VIEW.distance = fitDistance();
   resetView();
   setExplode(state.t);
   setupInteraction({ data, stage, canvas: renderer.domElement, camera, partsGroup: state.parts, state, requestRender });
-  setupControls({ host, state, setExplode, camera, controls, resetView, requestRender, defaultT: 0.6, reduceMotion });
-  window.PCB3D = { state, setExplode, resetView, requestRender, camera, controls, scene, THREE };
+  setupControls({ host, state, setExplode, camera, controls, resetView, requestRender, defaultT: 0.6, reduceMotion, baseDistance: () => DEFAULT_VIEW.distance });
+  window.PCB3D = { state, setExplode, resetView, requestRender, camera, controls, scene, THREE, fitDistance, DEFAULT_VIEW };
 }
 
 init().catch(err => {
