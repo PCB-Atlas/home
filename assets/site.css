@@ -102,6 +102,11 @@ h1, h2, h3 { font-weight: 500; margin: 0; }
 /* ---------- Board stage ---------- */
 .stage-wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
 .stage { position: relative; padding: 8px 0 0; }
+.board3d { display: none; width: 100%; aspect-ratio: 1000 / 620; cursor: grab; }
+.board3d:active { cursor: grabbing; }
+.board3d canvas { display: block; width: 100% !important; height: 100% !important; }
+.stage.is-3d .board { display: none; }
+.stage.is-3d .board3d { display: block; }
 .board { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 40px 48px rgb(10 30 20 / .22)) drop-shadow(0 8px 14px rgb(10 30 20 / .18)); }
 .board .part { cursor: pointer; outline: none; }
 .board .part .hit { fill: transparent; }

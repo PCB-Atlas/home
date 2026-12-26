@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=15">
+<link rel="stylesheet" href="assets/site.css?v=16">
 </head>
 <body>
 
@@ -53,6 +53,7 @@
   <section class="stage-wrap" aria-label="Interactive circuit board">
     <div class="stage" id="stage">
       <svg class="board" id="board" viewBox="0 0 1000 600" role="group" aria-label="Illustrated circuit board. Each component can be selected to see what PCB Atlas would report for it."></svg>
+      <div class="board3d" id="board3d"></div>
       <div class="tip" id="tip" role="status" aria-live="polite" hidden></div>
     </div>
     <ul class="legend reveal" id="legend" aria-label="Component families"></ul>
@@ -175,5 +176,7 @@
 
 <script src="assets/board.js?v=16"></script>
 <script src="assets/site.js?v=15"></script>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+<script type="module" src="assets/3d/board3d.js?v=17"></script>
 </body>
 </html>
