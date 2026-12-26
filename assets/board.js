@@ -402,7 +402,15 @@
     return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" width="1000" height="600">' + SILK_CSS + boardMarkup(false) + "</svg>";
   }
 
-  window.PCBData = { PARTS: PARTS, FAMILIES: FAMILIES, POWER: POWER, SIGNAL: SIGNAL, POURS: POURS, VIAS: VIAS, chamfer: chamfer, maskSVG: maskSVG };
+  // Label markup for a part, shared by the SVG and 3D boards.
+  function tipHTML(i) {
+    var p = PARTS[i], f = FAM[p.fam];
+    return '<div class="tip-top"><span class="tip-ref">' + p.ref + '</span><span class="tip-name">' + p.name + "</span></div>" +
+      "<dl><dt>Stage 1</dt><dd><span class=\"fam\" style=\"--c:var(--f-" + p.fam + ')"><i></i>' + f.name + "</span></dd>" +
+      "<dt>Stage 2</dt><dd>" + p.s2 + "</dd></dl>";
+  }
+
+  window.PCBData = { tipHTML: tipHTML, PARTS: PARTS, FAMILIES: FAMILIES, POWER: POWER, SIGNAL: SIGNAL, POURS: POURS, VIAS: VIAS, chamfer: chamfer, maskSVG: maskSVG };
 
   /* ---------- interaction ---------- */
   function init() {
@@ -435,12 +443,8 @@
       if (instant) { void tip.offsetWidth; tip.classList.remove("instant"); }
     }
     function show(g) {
-      var p = PARTS[+g.dataset.i], f = FAM[p.fam];
       var wasHidden = !tip.classList.contains("show");
-      tip.innerHTML =
-        '<div class="tip-top"><span class="tip-ref">' + p.ref + '</span><span class="tip-name">' + p.name + "</span></div>" +
-        "<dl><dt>Stage 1</dt><dd><span class=\"fam\" style=\"--c:var(--f-" + p.fam + ')"><i></i>' + f.name + "</span></dd>" +
-        "<dt>Stage 2</dt><dd>" + p.s2 + "</dd></dl>";
+      tip.innerHTML = tipHTML(+g.dataset.i);
       tip.hidden = false;
       clearOn();
       g.classList.add("on");
