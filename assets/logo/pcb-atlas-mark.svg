@@ -2,7 +2,7 @@
   <title>PCB Atlas</title>
   <style>
     .ink { fill: #16223A; } .mid { fill: #A3AEC2; } .cu { fill: #C4692B; } .gap { stroke: #FFFFFF; }
-    @media (prefers-color-scheme: dark) { .ink { fill: #E6EBF3; } .mid { fill: #4A566B; } .gap { stroke: #0D0D0D; } }
+    @media (prefers-color-scheme: dark) { .ink { fill: #E6EBF3; } .mid { fill: #7D8AA3; } .gap { stroke: #0D0D0D; } }
   </style>
   <polygon class="mid" points="60,58 102,78 60,98 18,78"/>
   <polygon class="ink gap" points="60,44 102,64 60,84 18,64" stroke-width="3" stroke-linejoin="round"/>

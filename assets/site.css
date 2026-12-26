@@ -27,13 +27,13 @@
   :root:not([data-theme="light"]) {
     --bg: #0d0d0d; --fg: #f2f2f2; --fg-2: #a6a6a6; --fg-3: #6f6f6f;
     --line: #232323; --surface: #171717; --surface-2: #222222;
-    --copper: #DD8247; --logo-ink: #E6EBF3; --logo-mid: #4A566B;
+    --copper: #DD8247; --logo-ink: #E6EBF3; --logo-mid: #7D8AA3;
   }
 }
 :root[data-theme="dark"] {
   --bg: #0d0d0d; --fg: #f2f2f2; --fg-2: #a6a6a6; --fg-3: #6f6f6f;
   --line: #232323; --surface: #171717; --surface-2: #222222;
-    --copper: #DD8247; --logo-ink: #E6EBF3; --logo-mid: #4A566B;
+    --copper: #DD8247; --logo-ink: #E6EBF3; --logo-mid: #7D8AA3;
 }
 
 * { box-sizing: border-box; }
