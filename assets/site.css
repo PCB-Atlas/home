@@ -104,6 +104,7 @@ h1, h2, h3 { font-weight: 500; margin: 0; }
 .stage { position: relative; padding: 8px 0 0; }
 .board3d { display: none; width: 100%; aspect-ratio: 1000 / 620; cursor: grab; }
 .board3d:active { cursor: grabbing; }
+.board3d canvas:focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; border-radius: 12px; }
 .board3d canvas { display: block; width: 100% !important; height: 100% !important; }
 .stage.is-3d .board { display: none; }
 .stage.is-3d .board3d { display: block; }

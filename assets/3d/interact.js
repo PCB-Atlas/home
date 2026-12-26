@@ -128,6 +128,20 @@ export function setupInteraction({ data, stage, canvas, camera, partsGroup, stat
     show(g);
   });
   document.addEventListener('click', e => { if (!canvas.contains(e.target) && hovered) hide(); });
+
+  // Keyboard: focus the board, then arrow keys step through parts in table order.
+  canvas.tabIndex = 0;
+  canvas.setAttribute('role', 'application');
+  canvas.setAttribute('aria-label', '3D circuit board. Use the arrow keys to step through its parts.');
+  canvas.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft' && e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    e.preventDefault();
+    const step = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1 : -1;
+    const i = hovered ? hovered.userData.i : (step > 0 ? -1 : 0);
+    pinned = true;
+    show(groups[(i + step + groups.length) % groups.length]);
+  });
+  canvas.addEventListener('blur', () => { if (hovered) hide(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
 
   function markFamily(fam) {
