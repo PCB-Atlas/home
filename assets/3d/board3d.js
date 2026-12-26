@@ -22,7 +22,7 @@ function hasWebGL() {
 }
 
 export const state = {
-  t: 0.6,            // explode amount, 0..1
+  t: 0,              // explode amount, 0 (assembled) .. 1
   layers: {},        // name -> mesh
   parts: null,       // THREE.Group of components (Task 4)
   onRender: []       // hooks run before each frame
@@ -203,7 +203,7 @@ async function init() {
   resetView();
   setExplode(state.t);
   setupInteraction({ data, stage, canvas: renderer.domElement, camera, partsGroup: state.parts, state, requestRender });
-  setupControls({ host, state, setExplode, camera, controls, resetView, requestRender, defaultT: 0.6, reduceMotion, baseDistance: () => DEFAULT_VIEW.distance });
+  setupControls({ state, setExplode, camera, controls, resetView, requestRender, defaultT: 0.6, reduceMotion, baseDistance: () => DEFAULT_VIEW.distance });
   window.PCB3D = { state, setExplode, resetView, requestRender, camera, controls, scene, THREE, fitDistance, DEFAULT_VIEW };
 }
 

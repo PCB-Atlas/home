@@ -1,8 +1,8 @@
-// View controls for the 3D board: assembled/exploded, layer spacing, zoom, reset, intro.
+// View controls for the 3D board: assembled/exploded, layer spacing, zoom, reset.
 
 const ease = t => 1 - Math.pow(1 - t, 3);
 
-export function setupControls({ host, state, setExplode, camera, controls, resetView, requestRender, defaultT, reduceMotion, baseDistance }) {
+export function setupControls({ state, setExplode, camera, controls, resetView, requestRender, defaultT, reduceMotion, baseDistance }) {
   const bar = document.getElementById('b3-controls');
   const slider = document.getElementById('b3-spacing');
   const viewBtns = bar.querySelectorAll('[data-view]');
@@ -45,17 +45,11 @@ export function setupControls({ host, state, setExplode, camera, controls, reset
   bar.querySelector('[data-zoom="reset"]').addEventListener('click', () => {
     resetView();
     slider.value = Math.round(defaultT * 100);
-    setView('exploded');
+    setView('assembled');
   });
 
-  // Intro: the first time the board is seen, it eases from assembled to exploded.
+  // Start assembled; the slider keeps the spacing used when switching to Exploded.
   slider.value = Math.round(defaultT * 100);
-  if (reduceMotion) { setExplode(defaultT); return; }
+  viewBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === 'assembled')));
   setExplode(0);
-  const io = new IntersectionObserver(es => {
-    if (!es[0].isIntersecting) return;
-    io.disconnect();
-    setTimeout(() => tweenT(defaultT, 1000), 250);
-  }, { threshold: 0.35 });
-  io.observe(host);
 }
