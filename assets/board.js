@@ -345,8 +345,10 @@
     '<clipPath id="clipBoard"><rect x="20" y="20" width="960" height="560" rx="14"/></clipPath>' +
     '</defs>';
 
-  function build(svg) {
-    var h = DEFS;
+  // Board markup. includeBodies=false leaves out part bodies, rings and hit areas
+  // (used as the 3D top-mask texture, where parts are real meshes).
+  function boardMarkup(includeBodies) {
+    var h = DEFS, hole = includeBodies ? "var(--bg)" : "#151515";
     // board, edge and copper features under the mask
     h += R(18, 18, 964, 564, "#0a3322", 'rx="15"');
     h += R(20, 20, 960, 560, "url(#gMask)", 'rx="14"');
@@ -367,7 +369,7 @@
     h += "</g>";
     // mounting holes and fiducials
     [[48, 48], [952, 48], [48, 552], [952, 552]].forEach(function (p) {
-      h += C(p[0], p[1], 14, "url(#gGold)") + C(p[0], p[1], 7.5, "var(--bg)") + C(p[0], p[1], 7.5, "none", 'stroke="#6e5a2c" stroke-width="1"');
+      h += C(p[0], p[1], 14, "url(#gGold)") + C(p[0], p[1], 7.5, hole) + C(p[0], p[1], 7.5, "none", 'stroke="#6e5a2c" stroke-width="1"');
     });
     [[96, 556], [930, 92], [700, 80]].forEach(function (p) { h += C(p[0], p[1], 8, "#0b3424") + C(p[0], p[1], 3.6, "url(#gGold)"); });
     h += '<text class="silk silk-title" x="236" y="566">PCB ATLAS  REV A</text>';
@@ -377,6 +379,10 @@
       var b = p.b, pad = 7, col = "var(--f-" + p.fam + ")";
       var g = draw[p.type](b, p.o || {});
       var lx = p.lbl ? p.lbl[0] : b[0], ly = p.lbl ? p.lbl[1] : b[1] - 8;
+      if (!includeBodies) {
+        h += g.pads + g.silk + '<text class="silk" x="' + lx + '" y="' + ly + '">' + p.ref + "</text>";
+        return;
+      }
       h += '<g class="part" data-i="' + i + '" data-fam="' + p.fam + '" tabindex="0" role="button" aria-label="' + p.ref + ", " + p.name + '">';
       h += '<g class="art">' + g.pads + '<g filter="url(#sh)">' + g.body + "</g>" + g.silk + "</g>";
       h += '<text class="silk" x="' + lx + '" y="' + ly + '">' + p.ref + "</text>";
@@ -385,9 +391,18 @@
       h += "</g>";
     });
     // soft overhead light across the whole board
-    h += R(20, 20, 960, 560, "url(#gLight)", 'rx="14" pointer-events="none"');
-    svg.innerHTML = h;
+    if (includeBodies) h += R(20, 20, 960, 560, "url(#gLight)", 'rx="14" pointer-events="none"');
+    return h;
   }
+  function build(svg) { svg.innerHTML = boardMarkup(true); }
+
+  // Standalone SVG (loadable as an image) of the bare board for the 3D top mask.
+  var SILK_CSS = '<style>.silk{font-family:Geist,Arial,sans-serif;font-size:10px;font-weight:600;letter-spacing:.04em;fill:#eef2ec;opacity:.85}.silk-title{font-size:12px;letter-spacing:.08em;opacity:.8}</style>';
+  function maskSVG() {
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" width="1000" height="600">' + SILK_CSS + boardMarkup(false) + "</svg>";
+  }
+
+  window.PCBData = { PARTS: PARTS, FAMILIES: FAMILIES, POWER: POWER, SIGNAL: SIGNAL, POURS: POURS, VIAS: VIAS, chamfer: chamfer, maskSVG: maskSVG };
 
   /* ---------- interaction ---------- */
   function init() {
