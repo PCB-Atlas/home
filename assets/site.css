@@ -237,9 +237,17 @@ h1, h2, h3 { font-weight: 500; margin: 0; }
 .cta h2 { font-size: clamp(30px, 4vw, 48px); letter-spacing: -.04em; line-height: 1.08; max-width: 16ch; margin: 0 auto; text-wrap: balance; }
 .cta p { color: var(--fg-2); margin: 16px 0 28px; }
 
-.foot { max-width: 1240px; margin: 0 auto; padding: 56px 24px 64px; }
-.foot-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 40px; border-top: 1px solid var(--line); padding-top: 28px; }
-.foot p { margin: 0; color: var(--fg-3); font-size: 14px; max-width: 40em; }
+.foot { max-width: 1240px; margin: clamp(72px, 10vw, 120px) auto 0; padding: 0 24px 40px; }
+.foot-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px 64px; padding: 48px 0 56px; border-top: 1px solid var(--line); }
+.foot-brand .brand { margin-bottom: 14px; }
+.foot-brand p { margin: 0; color: var(--fg-2); font-size: 15px; max-width: 26em; }
+.foot-cols { display: grid; grid-template-columns: repeat(2, minmax(140px, auto)); gap: 32px 72px; }
+.foot-cols h2 { font-size: 14px; font-weight: 500; color: var(--fg); margin: 0 0 14px; }
+.foot-cols ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.foot-cols a { display: inline-flex; align-items: center; gap: 3px; font-size: 14px; color: var(--fg-2); text-decoration: none; transition: color .2s var(--ease); }
+.foot-cols a:hover { color: var(--fg); }
+.foot-cols .ext { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.foot-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 13px; color: var(--fg-3); }
 
 /* ---------- Reveal ---------- */
 .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .9s var(--ease), transform 1s var(--ease); transition-delay: calc(var(--d, 0) * 90ms); }
@@ -268,6 +276,8 @@ h1, h2, h3 { font-weight: 500; margin: 0; }
 }
 @media (max-width: 560px) {
   .nav-inner, .hero, .stage-wrap, .block, .foot { padding-left: 16px; padding-right: 16px; }
+  .foot-top { grid-template-columns: 1fr; gap: 36px; padding: 40px 0 44px; }
+  .foot-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
   .stage-wrap { padding: 0 12px; }
   .hero-title { letter-spacing: -.04em; }
   .tip { min-width: 0; width: min(260px, calc(100vw - 48px)); }

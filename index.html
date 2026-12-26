@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=14">
+<link rel="stylesheet" href="assets/site.css?v=15">
 </head>
 <body>
 
@@ -136,20 +136,44 @@
 </main>
 
 <footer class="foot">
-  <div class="foot-inner">
-    <span class="brand foot-brand">
+  <div class="foot-top">
+    <div class="foot-brand">
+      <a class="brand" href="#top" aria-label="PCB Atlas, back to top">
       <svg class="logo" viewBox="0 0 120 120" aria-hidden="true">
         <polygon class="lg-l lg-1 lg-mid" points="60,58 102,78 60,98 18,78"/>
         <polygon class="lg-l lg-2 lg-ink lg-gap" points="60,44 102,64 60,84 18,64"/>
         <g class="lg-l lg-3"><polygon class="lg-cu lg-gap" points="60,22 102,42 60,62 18,42"/><polygon class="lg-chip lg-ink" points="60,33 76,41 60,49 44,41"/></g>
       </svg>
       PCB Atlas
-    </span>
-    <p>PCB Atlas is an early-stage research project. Nothing is released yet.</p>
+      </a>
+      <p>Recognizing every component on a circuit board.</p>
+    </div>
+    <nav class="foot-cols" aria-label="Footer">
+      <div>
+        <h2>Project</h2>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#approach">How it works</a></li>
+          <li><a href="#families">Families</a></li>
+          <li><a href="#progress">Progress</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Resources</h2>
+        <ul>
+          <li><a href="https://github.com/PCB-Atlas">GitHub<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 10.5 10.5 5.5M6.5 5.5h4v4"/></svg></a></li>
+          <li><a href="https://github.com/PCB-Atlas/home">Website source<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 10.5 10.5 5.5M6.5 5.5h4v4"/></svg></a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2026 PCB Atlas</span>
+    <span>Early-stage research. Nothing is released yet.</span>
   </div>
 </footer>
 
-<script src="assets/board.js?v=14"></script>
-<script src="assets/site.js?v=14"></script>
+<script src="assets/board.js?v=15"></script>
+<script src="assets/site.js?v=15"></script>
 </body>
 </html>
