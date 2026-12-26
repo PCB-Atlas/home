@@ -36,5 +36,5 @@ node tests/layout.test.mjs
 ## Updating
 
 - **Progress:** in `index.html`, set each node's `data-state` (`done`, `now`, `next`, `later`) and `--cur` on `.timeline-wrap` to the current stage index.
-- **Assets:** after editing a file in `assets/`, bump its `?v=` number in `index.html`.
+- **Assets:** after editing a file in `assets/`, bump its `?v=` number in `index.html` (3D submodules are versioned in the import map there).
 - **Deploy:** pushing to `main` publishes to GitHub Pages.
