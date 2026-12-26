@@ -40,8 +40,11 @@ export function maskTexture(svgString, renderer) {
 // Copper traces on a transparent layer. layers: [{ paths: string[], width: number }]
 export function copperTexture(layers, chamfer, renderer) {
   const c = canvas(), ctx = c.getContext('2d');
+  // faint copper sheen so the layer reads as a sheet when exploded
+  ctx.fillStyle = 'rgba(201,138,74,0.16)';
+  ctx.fillRect(0, 0, c.width, c.height);
   toTex(ctx);
-  ctx.strokeStyle = '#c98a4a';
+  ctx.strokeStyle = '#d08f4e';
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
   layers.forEach(({ paths, width, radius }) => {

@@ -5,6 +5,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { BOARD, LAYERS, THICKNESS, layerStack } from './layout.js';
 import { maskTexture, copperTexture, coreTexture, shadowTexture } from './textures.js';
+import { buildPart } from './parts3d.js';
 
 const data = window.PCBData;
 const stage = document.getElementById('stage');
@@ -57,7 +58,7 @@ export function setExplode(t) {
 
 function fitDistance() {
   const diag = Math.hypot(BOARD.w, BOARD.h);
-  return (diag / 2) / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * 0.96;
+  return (diag / 2) / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * 0.84;
 }
 
 export function resetView() {
@@ -118,7 +119,7 @@ async function init() {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.toneMappingExposure = 0.95;
   host.appendChild(renderer.domElement);
 
   scene = new THREE.Scene();
@@ -139,6 +140,9 @@ async function init() {
   scene.add(shadow);
 
   await buildLayers();
+  state.parts = new THREE.Group();
+  data.PARTS.forEach((p, i) => state.parts.add(buildPart(p, i)));
+  scene.add(state.parts);
 
   controls = new OrbitControls(camera, renderer.domElement);
   controls.enableZoom = false;   // the wheel always scrolls the page
