@@ -148,7 +148,7 @@ async function buildLayers() {
 }
 
 async function init() {
-  if (!data || !stage || !host || !hasWebGL()) return;
+  if (!data || !stage || !host || !hasWebGL()) { document.documentElement.classList.remove('b3-wait'); return; }
 
   renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -211,4 +211,5 @@ init().catch(err => {
   // Anything goes wrong: leave the SVG board in place.
   console.warn('3D board unavailable, using the flat board.', err);
   stage && stage.classList.remove('is-3d');
+  document.documentElement.classList.remove('b3-wait');
 });

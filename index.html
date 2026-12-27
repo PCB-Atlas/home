@@ -11,10 +11,24 @@
 <meta property="og:image" content="https://pcb-atlas.github.io/home/assets/logo/pcb-atlas-avatar.png">
 <meta property="og:title" content="PCB Atlas">
 <meta property="og:url" content="https://pcb-atlas.github.io/home/">
+<script>
+  // A WebGL browser gets the 3D board: keep the flat board hidden while it loads
+  // so it doesn't flash first. Shown again if the 3D board fails or is slow.
+  (function () {
+    try {
+      var c = document.createElement('canvas');
+      if (!(c.getContext('webgl2') || c.getContext('webgl'))) return;
+    } catch (e) { return; }
+    var r = document.documentElement;
+    r.classList.add('b3-wait');
+    setTimeout(function () { r.classList.remove('b3-wait'); }, 8000);
+  })();
+</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=21">
+<link rel="stylesheet" href="assets/site.css?v=22">
 </head>
 <body>
 
@@ -202,6 +216,6 @@
   }
 }
 </script>
-<script type="module" src="assets/3d/board3d.js?v=28"></script>
+<script type="module" src="assets/3d/board3d.js?v=29"></script>
 </body>
 </html>

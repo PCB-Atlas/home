@@ -108,6 +108,11 @@ h1, h2, h3 { font-weight: 500; margin: 0; }
 .board3d canvas { display: block; width: 100% !important; height: 100% !important; }
 .stage.is-3d .board { display: none; }
 .stage.is-3d .board3d { display: block; }
+/* While the 3D board loads, hold its space instead of flashing the flat board. */
+.b3-wait .stage:not(.is-3d) .board { display: none; }
+.b3-wait .stage:not(.is-3d) .board3d { display: block; }
+.stage.is-3d .board3d canvas { animation: b3-in .45s var(--ease) both; }
+@keyframes b3-in { from { opacity: 0; } to { opacity: 1; } }
 .b3-controls { display: none; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 18px; margin-top: 6px; font-size: 14px; color: var(--fg-2); }
 .stage.is-3d .b3-controls { display: flex; }
 .b3-seg { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--surface); }
